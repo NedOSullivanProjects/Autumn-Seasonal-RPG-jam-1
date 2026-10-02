@@ -1,0 +1,42 @@
+[gd_scene format=4 uid="uid://dym0m7ntvl211"]
+
+[ext_resource type="Script" uid="uid://n42lerqc65jf" path="res://src/Worlds/test_world.gd" id="1_nao63"]
+[ext_resource type="Script" uid="uid://cbsla8ilrc311" path="res://src/Worlds/floors.gd" id="2_fdq1e"]
+[ext_resource type="Texture2D" uid="uid://bk5pqlgdeimk6" path="res://assets/tileset/map developer/TileSprite prototype.png" id="2_oamem"]
+[ext_resource type="Script" uid="uid://cp540s1hl6frs" path="res://src/Worlds/walls.gd" id="4_trm7e"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fdq1e"]
+texture = ExtResource("2_oamem")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_x1b0w"]
+sources/0 = SubResource("TileSetAtlasSource_fdq1e")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oamem"]
+resource_name = "wall"
+texture = ExtResource("2_oamem")
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_fdq1e"]
+sources/0 = SubResource("TileSetAtlasSource_oamem")
+
+[node name="TestWorld" type="Node2D" unique_id=2012300881 node_paths=PackedStringArray("firstTestLevel")]
+script = ExtResource("1_nao63")
+firstTestLevel = NodePath("Walls/DevWalls")
+metadata/_edit_group_ = true
+
+[node name="Floors" type="Node2D" parent="." unique_id=1542799263]
+script = ExtResource("2_fdq1e")
+
+[node name="DevFloors" type="TileMapLayer" parent="Floors" unique_id=1760577347]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAACAAkAAAAAAAAAAAABAAkAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAACAAcAAAAAAAAAAAABAAcAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAACAAUAAAAAAAAAAAABAAUAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAACAAMAAAAAAAAAAAABAAMAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAACAAEAAAAAAAAAAAABAAEAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_x1b0w")
+
+[node name="Walls" type="Node2D" parent="." unique_id=1385277327]
+script = ExtResource("4_trm7e")
+
+[node name="DevWalls" type="TileMapLayer" parent="Walls" unique_id=2008645718]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAABAAAAAAAAAAIAAAABAAAAAAAAAAMAAAABAAAAAAAAAAQAAAABAAAAAAAAAAUAAAABAAAAAAAAAAYAAAABAAAAAAAAAAcAAAABAAAAAAAAAAgAAAABAAAAAAAAAAkAAAABAAAAAAAAAAoAAAABAAAAAAABAAoAAAABAAAAAAACAAoAAAABAAAAAAADAAoAAAABAAAAAAADAAkAAAABAAAAAAADAAgAAAABAAAAAAADAAcAAAABAAAAAAADAAYAAAABAAAAAAADAAUAAAABAAAAAAADAAQAAAABAAAAAAADAAMAAAABAAAAAAADAAIAAAABAAAAAAADAAEAAAABAAAAAAAEAAEAAAABAAAAAAAFAAEAAAABAAAAAAAGAAEAAAABAAAAAAAHAAEAAAABAAAAAAAIAAEAAAABAAAAAAAJAAEAAAABAAAAAAAJAAAAAAABAAAAAAAJAP//AAABAAAAAAAIAP//AAABAAAAAAAHAP//AAABAAAAAAAGAP//AAABAAAAAAAFAP//AAABAAAAAAAEAP//AAABAAAAAAADAP//AAABAAAAAAACAP//AAABAAAAAAABAP//AAABAAAAAAAAAP//AAABAAAAAAA=")
+tile_set = SubResource("TileSet_fdq1e")

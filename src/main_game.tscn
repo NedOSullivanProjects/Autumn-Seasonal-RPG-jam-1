@@ -5,7 +5,11 @@ process_mode = 3
 
 [node name="Systems" type="Node" parent="." unique_id=1415203875]
 
-[node name="World" type="Node2D" parent="." unique_id=1196514645]
+[node name="Map" type="Node2D" parent="." unique_id=325453541]
+
+[node name="MapRoot" type="Node2D" parent="Map" unique_id=1410492528]
+
+[node name="World" type="Node2D" parent="." unique_id=2107123246]
 process_mode = 1
 
 [node name="LevelRoot" type="Node2D" parent="World" unique_id=1960438273]

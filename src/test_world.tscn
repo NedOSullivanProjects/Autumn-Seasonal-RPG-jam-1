@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://dym0m7ntvl211"]
-
-[node name="TestWorld" type="Node" unique_id=857179659]
-
-[node name="TestLevel1" type="TileMapLayer" parent="." unique_id=2008645718]
