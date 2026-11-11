@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b6hsiolnqc6yo"]
+
+[ext_resource type="Script" uid="uid://cnihpmife321m" path="res://src/Player/player_debug.gd" id="1_4c61l"]
+[ext_resource type="Texture2D" uid="uid://ss42udfiju6f" path="res://assets/tileset/map developer/PlayerPrototype.png" id="1_xekdb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dnob4"]
+size = Vector2(8, 8)
+
+[node name="playerDebug" type="CharacterBody2D" unique_id=1980002974]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_4c61l")
+metadata/_edit_group_ = true
+
+[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=22875944]
+texture_filter = 1
+texture = ExtResource("1_xekdb")
+
+[node name="ForwardRaycast" type="RayCast2D" parent="." unique_id=505804914]
+position = Vector2(0, -8)
+target_position = Vector2(0, -8)
+collision_mask = 2
+hit_from_inside = true
+
+[node name="RightRaycast" type="RayCast2D" parent="." unique_id=1723507701]
+position = Vector2(9, 0)
+target_position = Vector2(8, 0)
+collision_mask = 2
+hit_from_inside = true
+
+[node name="BackwardRaycast" type="RayCast2D" parent="." unique_id=347464298]
+position = Vector2(0, 8)
+target_position = Vector2(0, 8)
+collision_mask = 2
+hit_from_inside = true
+
+[node name="LeftRaycast" type="RayCast2D" parent="." unique_id=335832393]
+position = Vector2(-8, 0)
+target_position = Vector2(-8, 0)
+collision_mask = 2
+hit_from_inside = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1572021466]
+shape = SubResource("RectangleShape2D_dnob4")

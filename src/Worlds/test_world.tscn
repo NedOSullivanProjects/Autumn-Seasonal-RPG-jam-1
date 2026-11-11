@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cbsla8ilrc311" path="res://src/Worlds/floors.gd" id="2_fdq1e"]
 [ext_resource type="Texture2D" uid="uid://bk5pqlgdeimk6" path="res://assets/tileset/map developer/TileSprite prototype.png" id="2_oamem"]
 [ext_resource type="Script" uid="uid://cp540s1hl6frs" path="res://src/Worlds/walls.gd" id="4_trm7e"]
+[ext_resource type="Script" uid="uid://bh3v6gypn70wt" path="res://src/Worlds/ceiling.gd" id="5_74qyp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fdq1e"]
 texture = ExtResource("2_oamem")
@@ -16,13 +17,22 @@ sources/0 = SubResource("TileSetAtlasSource_fdq1e")
 resource_name = "wall"
 texture = ExtResource("2_oamem")
 1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSet" id="TileSet_fdq1e"]
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 2
 sources/0 = SubResource("TileSetAtlasSource_oamem")
 
-[node name="TestWorld" type="Node2D" unique_id=2012300881 node_paths=PackedStringArray("firstTestLevel")]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_74qyp"]
+texture = ExtResource("2_oamem")
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_syrmi"]
+sources/0 = SubResource("TileSetAtlasSource_74qyp")
+
+[node name="TestWorld" type="Node2D" unique_id=2012300881]
 script = ExtResource("1_nao63")
-firstTestLevel = NodePath("Walls/DevWalls")
 metadata/_edit_group_ = true
 
 [node name="Floors" type="Node2D" parent="." unique_id=1542799263]
@@ -40,3 +50,11 @@ script = ExtResource("4_trm7e")
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAABAAAAAAAAAAIAAAABAAAAAAAAAAMAAAABAAAAAAAAAAQAAAABAAAAAAAAAAUAAAABAAAAAAAAAAYAAAABAAAAAAAAAAcAAAABAAAAAAAAAAgAAAABAAAAAAAAAAkAAAABAAAAAAAAAAoAAAABAAAAAAABAAoAAAABAAAAAAACAAoAAAABAAAAAAADAAoAAAABAAAAAAADAAkAAAABAAAAAAADAAgAAAABAAAAAAADAAcAAAABAAAAAAADAAYAAAABAAAAAAADAAUAAAABAAAAAAADAAQAAAABAAAAAAADAAMAAAABAAAAAAADAAIAAAABAAAAAAADAAEAAAABAAAAAAAEAAEAAAABAAAAAAAFAAEAAAABAAAAAAAGAAEAAAABAAAAAAAHAAEAAAABAAAAAAAIAAEAAAABAAAAAAAJAAEAAAABAAAAAAAJAAAAAAABAAAAAAAJAP//AAABAAAAAAAIAP//AAABAAAAAAAHAP//AAABAAAAAAAGAP//AAABAAAAAAAFAP//AAABAAAAAAAEAP//AAABAAAAAAADAP//AAABAAAAAAACAP//AAABAAAAAAABAP//AAABAAAAAAAAAP//AAABAAAAAAA=")
 tile_set = SubResource("TileSet_fdq1e")
+
+[node name="Ceilings" type="Node2D" parent="." unique_id=444383552]
+script = ExtResource("5_74qyp")
+
+[node name="DevCeiling" type="TileMapLayer" parent="Ceilings" unique_id=1430875797]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAABAAEAAAACAAAAAAABAAIAAAACAAAAAAACAAIAAAACAAAAAAACAAMAAAACAAAAAAACAAQAAAACAAAAAAACAAUAAAACAAAAAAACAAYAAAACAAAAAAACAAcAAAACAAAAAAACAAgAAAACAAAAAAACAAkAAAACAAAAAAABAAkAAAACAAAAAAABAAgAAAACAAAAAAABAAcAAAACAAAAAAABAAYAAAACAAAAAAABAAUAAAACAAAAAAABAAQAAAACAAAAAAABAAMAAAACAAAAAAACAAEAAAACAAAAAAABAAAAAAACAAAAAAACAAAAAAACAAAAAAADAAAAAAACAAAAAAAEAAAAAAACAAAAAAAFAAAAAAACAAAAAAAGAAAAAAACAAAAAAAHAAAAAAACAAAAAAAIAAAAAAACAAAAAAA=")
+tile_set = SubResource("TileSet_syrmi")

@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://cobn0vwg6s1ue"]
 
+[ext_resource type="Script" uid="uid://dk11gbegft4xp" path="res://src/map_root.gd" id="1_fq370"]
+[ext_resource type="PackedScene" uid="uid://dym0m7ntvl211" path="res://src/Worlds/test_world.tscn" id="2_78si8"]
+[ext_resource type="PackedScene" uid="uid://b6hsiolnqc6yo" path="res://src/Player/player_debug.tscn" id="3_aptux"]
+
 [node name="MainGame" type="Node" unique_id=1624331389]
 process_mode = 3
 
@@ -8,13 +12,20 @@ process_mode = 3
 [node name="Map" type="Node2D" parent="." unique_id=325453541]
 
 [node name="MapRoot" type="Node2D" parent="Map" unique_id=1410492528]
+script = ExtResource("1_fq370")
+
+[node name="TestWorld" parent="Map/MapRoot" unique_id=2012300881 instance=ExtResource("2_78si8")]
+position = Vector2(1, 1)
 
 [node name="World" type="Node2D" parent="." unique_id=2107123246]
 process_mode = 1
 
-[node name="LevelRoot" type="Node2D" parent="World" unique_id=1960438273]
+[node name="VisualsRoot" type="Node2D" parent="World" unique_id=1960438273]
 
 [node name="EntityRoot" type="Node2D" parent="World" unique_id=1344142376]
+
+[node name="playerDebug" parent="World/EntityRoot" unique_id=619772636 instance=ExtResource("3_aptux")]
+position = Vector2(42, 153)
 
 [node name="EffectRoot" type="Node2D" parent="World" unique_id=1282714159]
 
