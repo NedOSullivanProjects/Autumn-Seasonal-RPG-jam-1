@@ -37,7 +37,9 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_pressed("Up_Input") and !forward_raycast.is_colliding():
 			if(checkCanMove(FORWARD)):
 				move()
-			
+		if Input.is_action_just_pressed("Left_Input"):
+			pass 
+			#rotate right
 			#add move function that checks if player can move by checking forward raycast
 
 
